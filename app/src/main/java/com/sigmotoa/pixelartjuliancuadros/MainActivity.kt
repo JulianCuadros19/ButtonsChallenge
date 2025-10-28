@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.OutlinedButton
@@ -25,7 +26,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.sigmotoa.pixelartjuliancuadros.ui.theme.PixelArtJulianCuadrosTheme
-import com.sigmotoa.pixelartjuliancuadros.ui.theme.PixelArtJulianCuadrosTheme
+import androidx.compose.foundation.border
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -33,7 +34,10 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             PixelArtJulianCuadrosTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+                Scaffold(
+                    modifier = Modifier.fillMaxSize(),
+                    containerColor = Color(0xFF1E1E1E)
+                ) { innerPadding ->
                     ButtonsScreen(modifier = Modifier.padding(innerPadding))
                 }
             }
@@ -60,41 +64,46 @@ fun ButtonsScreen(modifier: Modifier = Modifier) {
             onClick = { enabled2 = !enabled2 },
             enabled = enabled1,
             colors = ButtonDefaults.buttonColors(
-                containerColor = Color.Blue,
-                contentColor = Color.White,
+                containerColor = Color.Cyan,
+                contentColor = Color.Black,
                 disabledContainerColor = Color.Gray,
                 disabledContentColor = Color.DarkGray
             ),
             modifier = Modifier.padding(8.dp)
         ) {
-            Text("Botón 1 (Relleno)")
+            Text("Botón 1")
         }
-
 
         OutlinedButton(
             onClick = { enabled3 = !enabled3 },
             enabled = enabled2,
             colors = ButtonDefaults.outlinedButtonColors(
-                containerColor = Color.Transparent,
-                contentColor = Color.Green,
+                containerColor = Color.Magenta,
+                contentColor = Color.White,
                 disabledContentColor = Color.LightGray
             ),
             modifier = Modifier.padding(8.dp)
         ) {
-            Text("Botón 2 (Con Borde)")
+            Text("Botón 2")
         }
-
 
         TextButton(
             onClick = { enabled1 = !enabled1 },
             enabled = enabled3,
             colors = ButtonDefaults.textButtonColors(
+                containerColor = Color.Transparent,
                 contentColor = Color.Red,
                 disabledContentColor = Color.Gray
             ),
-            modifier = Modifier.padding(8.dp)
+            modifier = Modifier
+                .padding(20.dp)
+                .border(
+                    width = 2.dp,
+                    color = if (enabled3) Color.Yellow else Color.Gray,
+                    shape = RoundedCornerShape(8.dp)
+                )
         ) {
-            Text("Botón 3 (Solo Texto)")
+            Text("Botón 3")
         }
     }
 }
